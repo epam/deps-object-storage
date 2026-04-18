@@ -1,0 +1,11 @@
+services:
+  object-storage:
+    build:
+      context: .
+      dockerfile: ./Dockerfile
+      args:
+        REPOSITORY_URL: "${REPOSITORY_URL}"
+    env_file:
+      - .env
+    volumes:
+      - .:/app
